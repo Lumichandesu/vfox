@@ -17,6 +17,7 @@
 package commands
 
 import (
+	"archive/tar"
 	"bytes"
 	"compress/gzip"
 	"context"
@@ -453,7 +454,7 @@ func TestInstallReleaseVerifiesTheArchive(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			err := installRelease(srv.Client(), &config.GitHub{BaseURL: srv.URL}, exePath, "v1.0.0", tag)
+			err := installRelease(srv.Client(), exePath, srv.URL+"/version-fox/vfox/releases/download/"+tag+"/"+name, "compare", tag)
 			wantExe := "new vfox"
 			if tt.wantErr != nil {
 				wantExe = "old vfox"

@@ -253,12 +253,12 @@ func upgradeForPlatform(goos, goarch string, requestPermission func() error) err
 	if err = requestPermission(); err != nil {
 		return err
 	}
-	return installRelease(httpClient, exePath, binURL, diffURL)
+	return installRelease(httpClient, exePath, binURL, diffURL, latestVersion)
 }
 
 // installRelease replaces the executable at exePath with the one of the
 // latestVersion release.
-func installRelease(httpClient *http.Client, exePath, binURL, diffURL string) error {
+func installRelease(httpClient *http.Client, exePath, binURL, diffURL, latestVersion string) error {
 	exeDir, exeName := filepath.Split(exePath)
 	tempFile := "vfox_latest.tar.gz"
 	if runtime.GOOS == "windows" {
@@ -333,7 +333,7 @@ func installRelease(httpClient *http.Client, exePath, binURL, diffURL string) er
 		}
 	}
 
-	fmt.Printf("Updated to version: %s\nSee the diff at: %s\n", path.Base(path.Dir(binURL)), util.RedactSourceURL(diffURL))
+	fmt.Printf("Updated to version: %s\nSee the diff at: %s\n", latestVersion, util.RedactSourceURL(diffURL))
 
 	if runtime.GOOS == "windows" {
 		fmt.Println("Press any key to continue...")
